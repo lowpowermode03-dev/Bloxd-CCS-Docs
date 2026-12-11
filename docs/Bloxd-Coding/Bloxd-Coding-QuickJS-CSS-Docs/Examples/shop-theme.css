@@ -1,0 +1,27 @@
+:root {
+  --shop-background: #171717;
+  --shop-card: #252525;
+  --shop-accent: #42b7ff;
+  --shop-text: #ffffff;
+}
+
+.ShopBody {
+  color: var(--shop-text);
+  background: var(--shop-background);
+}
+
+.ShopItems {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.ShopItem {
+  background: var(--shop-card);
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+
+.ShopItem:hover {
+  outline: 1px solid var(--shop-accent);
+}
