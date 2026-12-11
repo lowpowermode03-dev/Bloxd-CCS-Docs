@@ -1,0 +1,35 @@
+
+name: Unpack Bloxd Documentation
+
+on:
+  push:
+    paths:
+      - "Bloxd-Coding-QuickJS-CSS-Docs.zip"
+      - ".github/workflows/unpack.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unpack documentation
+        run: |
+          mkdir -p docs/Bloxd-Coding
+          unzip -o Bloxd-Coding-QuickJS-CSS-Docs.zip \
+            -d docs/Bloxd-Coding
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/Bloxd-Coding
+          git diff --cached --quiet || \
+            git commit -m "Unpack Bloxd coding documentation"
+          git push
